@@ -32,14 +32,14 @@ Install it from your agent's plugin directory, or from its own marketplace, pinn
 Claude Code:
 
 ```
-/plugin marketplace add chittychat-studio/Ballast#v0.1.4
+/plugin marketplace add chittychat-studio/Ballast#v0.1.5
 /plugin install ballast@ballast
 ```
 
 Codex:
 
 ```
-codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.4
+codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.5
 ```
 
 then open `/plugins` in Codex and install Ballast.
@@ -52,10 +52,12 @@ Then run the `ballast` skill (`/ballast:ballast` in Claude Code), or just ask:
 
 For deletions, use a mode in which your agent asks you before it runs shell commands.
 
-## What this install does not include
+## The dashboard
 
-The cloned repository also has a static dashboard page that shows the same results in your browser. A plugin
-install has no page, so you get the results as a table in the chat. To use the page, clone the repository:
+This install is text only: no program and no web page. In Claude desktop, Cowork and claude.ai your agent shows the
+dashboard as an artifact in the chat, with what can be cleared and a Vitals view (free disk space, memory, graphics
+memory and the AI tools still running, before and after a cleanup). Agents that cannot show artifacts give you the
+same results as a table in the chat. The cloned repository also has a static page for those agents:
 <https://github.com/chittychat-studio/Ballast>.
 
 ## Your data

@@ -55,6 +55,23 @@ If the user uses local models or image tools (or asks about slowness), read grap
 it. Report numbers you measured and "not measured" for anything you could not read. This changes nothing. Stopping a
 process that holds graphics memory goes through the same ask-first rules as any process.
 
+## 1c. Vitals: memory and the AI tools running now (read-only)
+
+Read these once per scan, and again after a cleanup, for the dashboard's Vitals ([dashboard.md](../dashboard.md),
+`vitals`). This changes nothing.
+
+- **Memory in use and total.** Windows: `Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory`
+  (both in KB; used is total minus free). macOS: `sysctl -n hw.memsize` and `vm_stat`. Linux: `free -b`.
+- **AI tool processes.** List processes with their memory (Windows: `Get-Process | Select-Object Id, ProcessName, WorkingSet64, StartTime`;
+  macOS and Linux: `ps -eo pid,rss,comm`). Group the ones that match the rows of
+  [catalog/orphan-processes-ram.md](../catalog/orphan-processes-ram.md) and [catalog/gpu-memory.md](../catalog/gpu-memory.md)
+  under short labels ("Claude Code sessions", "MCP servers", "Headless browsers", "Dev servers", "Local model
+  runners", "Cowork virtual machine"), with how many are running and their total memory. Match command lines
+  locally, as that catalog says, and never put a command line, window title or file name in the data.
+- A group is a reading, not a finding: running processes go into the item list only through steps 3 and 4, and are
+  never Green.
+- If a reading fails, leave that part out and say "not measured". Do not estimate (H13).
+
 ## 2. Unknown space (AI-related roots first)
 
 Measure the immediate children of the places where AI tools commonly leave things, largest first, top 15 each:

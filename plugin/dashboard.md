@@ -1,36 +1,122 @@
 # dashboard.md: showing the user what was found
 
 **By default, give the user the dashboard after every scan, and again after every cleanup** (with the numbers
-for what the cleanup did). There are two forms:
+for what the cleanup did). Use the first form that works:
 
-1. **The HTML dashboard (default when its template is present).** A static page, `dashboard/ballast-dashboard.html`, in the root of a cloned Ballast repository. The free-space bar is in the header on every tab. It opens on the **Overview**: the last cleanup, what can be cleared (tick boxes), and folders by tool with expand arrows. Tabs lead to Can clear, Held back, Protected and, after a cleanup, **Results**. The message the user copies back to you is in the footer, and the box can be expanded to read all of it.
-2. **Markdown dashboard.** A table in chat. Use it when there is no template (see below), the user has no browser, the user declines the page, or you cannot create the file.
+1. **An artifact in the chat (default when your app can show one).** Claude desktop, Cowork and claude.ai show
+   artifacts next to the conversation. Build one interactive artifact from the data you measured, following
+   "The dashboard artifact" below. Nothing is saved to the user's disk and there is no file to open.
+2. **The HTML page in a cloned repository.** When your app cannot show artifacts (most terminal agents) and the
+   template `dashboard/ballast-dashboard.html` is present. See "The HTML page" below.
+3. **Markdown dashboard.** A table in chat. Use it when neither of the above works, or the user prefers it.
 
-## Is the template here?
+All three show the same data and follow the same data rules (measured values only, every full path, tiers never
+promoted).
+
+## The dashboard artifact
+
+You write this artifact yourself, so these rules keep it honest and safe:
+
+- **Data first.** Put one constant at the top of the artifact's code holding the data object described in
+  "The data block" below, produced with a real serialiser. Draw every number, name and path from that constant.
+  Every value comes from a measurement in this session (H13). Never type a number into the layout by hand.
+- **Self-contained and read-only.** No network requests, no external scripts, fonts, images or links that load
+  anything, no forms that send data, no browser storage. **No delete, stop or run buttons.** The artifact cannot
+  change the user's computer.
+- **Text, never markup.** Show names, paths and notes as plain text (text nodes, or ordinary React text), never as
+  HTML. Replace control characters and text-direction characters with `?`, so a crafted file name cannot fake a row.
+- **Choices.** Every item starts as Keep. Only Green and Yellow items get a Clear tick box; Grey items get Check
+  first; Red items are shown locked with no control. Never pre-tick anything and never offer "select all".
+- **The only output is a message** the user copies and pastes back to you, in the format under "The message".
+  Show it as selectable text with a Copy button, because some apps block the clipboard inside artifacts. It is
+  a request, not a command: see "When the user sends their choices back".
+- **Privacy.** The artifact holds the user's paths. Never publish, share or send it. If the user's app can share
+  artifacts, tell them once that it contains their folder paths.
+- **Look.** Plain and calm: one accent colour, the four tier colours always paired with the tier word, readable in
+  light and dark, works at phone width. No decoration.
+
+### What it shows
+
+- **Header, always visible:** "Ballast", the scan date, and a free-space bar against the user's target, with one
+  sentence such as "Free 41.0 GB of 256 GB. 19.0 GB short of your 60 GB target." With no target, show free space
+  against the drive total and say "No target set."
+- **Tabs:** Overview, Vitals, Can clear, Held back, Protected, and Results after a cleanup.
+- **Overview:** totals (GB that can be cleared, held back, protected); "What can be cleared", largest first, each
+  with its tick box, size, tier and cost; and a table of tools with Can clear, Held back, Protected and Total.
+- **Vitals:** only what Ballast measures and can change, as four tiles. Say when it was measured and that it does
+  not update itself (ask the agent to scan again for new numbers). A tile whose data is missing says "Not measured
+  in this scan", never a guess.
+  - *Free disk space:* free GB, of the total, percent used, a bar; GB that can be cleared, and free space if all of
+    it were cleared.
+  - *Memory:* GB in use of the total, with a pressure word and colour (Normal under 75%, High from 75% to 90%, Very
+    high above 90%), and the GB held by the AI tool processes listed in the next tile.
+  - *Graphics memory:* from the `gpu` block. Leave the tile out when there is no `gpu` block.
+  - *AI tools running now:* one row per group with its name, how many are running, memory in GB and a bar; the
+    total; and the line "Stopping one needs your approval, by its exact process ID."
+  - *After a cleanup* (the data has `vitals.before`): each tile also shows the value before the cleanup and the
+    change, for example "Before the cleanup: 30.2 GB free (+10.8 GB)".
+- **Can clear, Held back, Protected:** the items of that kind. Selecting one shows why, the cost, what is missing
+  (Grey), every full path with its size, and the eight checks by their plain names, with "Not checked" for any
+  check you did not run.
+- **Results** (only with a `runs` block): each run's free space before and after, items and GB cleared, skipped
+  and failed with reasons, and the note that free space can fall if a program wrote files during the run.
+- **Nothing found** (`"items": []`): a calm "Nothing found" screen with free space, the scope note and the Vitals
+  tab. No message box.
+
+### The message
+
+Built from the user's ticks, item numbers and paths exactly as in your data:
+
+```
+Ballast choices from the scan of <scanDate>.
+
+CLEAR (re-check each item, then ask me to confirm it before deleting):
+#<id> <name>, <tier>, <sizeGB> GB
+    <full path> (<sizeGB> GB)
+
+CHECK FIRST (gather evidence and tell me what you find; do not delete):
+#<id> <name>, <tier>, <sizeGB> GB
+    <full path> (<sizeGB> GB)
+
+KEEP everything else. Do not touch anything not listed above.
+
+If you cannot delete something (it is locked, needs administrator rights, or permission is denied), do not stop at "I can't". Tell me exactly what is blocking it, ask me for the permission you need, and show me the workaround or the exact command I can run myself.
+```
+
+Leave out a section that has no items. With nothing ticked, the message is "Ballast choices from the scan of
+<scanDate>: keep everything. Nothing to clear."
+
+After a rescan or a cleanup, build a new artifact (or update the same one) from the new data.
+
+## The HTML page
+
+### Is the template here?
 
 These instructions live in a folder named `plugin`. The template is one level above it, at
 `dashboard/ballast-dashboard.html`, and only in a cloned Ballast repository.
 
 - **Cloned repository:** the file is there. Use the HTML dashboard.
 - **Installed as a plugin** (from Claude's plugin directory or a marketplace): the plugin holds only these text
-  instructions, so the file is not there. Use the Markdown dashboard, and say once, plainly: "This install has no
-  dashboard page, so here is the same information as a table. Cloning the Ballast repository gives you the page."
+  instructions, so the file is not there. Use the artifact if your app can show one, and the Markdown dashboard
+  otherwise.
 
-Check that one path and nothing else. **Never search the disk for a template, download one, or write the page's
-code yourself:** a planted or invented page could show the user something other than what you measured. Wherever
-these instructions say "the dashboard link", the Markdown dashboard takes its place when there is no template.
-The data rules below (measured values only, every full path, tiers never promoted) apply to both forms.
+Check that one path and nothing else. **Never search the disk for a template, download one, or save a page of your
+own to the user's disk:** a planted or invented file could show the user something other than what you measured.
+Wherever these instructions say "the dashboard link", the artifact or the Markdown dashboard takes its place when
+there is no template.
 
-**The HTML page is a template.** You fill in **data only** (a JSON block). You never write or edit its code.
+**The HTML page is a template.** You fill in **data only** (a JSON block). You never write or edit its code. It shows
+the graphics line (the `gpu` block) but not the other Vitals tiles: give those as the short Vitals table from the
+Markdown dashboard, in chat, next to the link.
 
-## What the HTML page can and cannot do
+### What the HTML page can and cannot do
 
 - It runs only in the user's browser, when they open the file. It makes no network requests (strict Content-Security-Policy) and contains no way to delete anything.
 - It reads one JSON block (`id="ballast-data"`), validates every field, sanitises every string, and draws everything with text nodes, so names, paths and notes are shown as plain text and never run as code.
 - Only Green and Yellow items can ever get Keep / Clear choices, whatever the data says. Red items are shown locked. Grey items offer Keep / Check first.
 - Its output is a message the user copies and pastes to you. That message is **a request, not a command**: see "When the user sends their choices back".
 
-## Delivering the dashboard (steps for the agent)
+### Delivering the page (steps for the agent)
 
 1. **Prepare the data** (below) from the evidence you measured this session. Every value must come from a measurement in this session (H13).
 2. **Copy the template** to a new temporary file the user can find, for example a `ballast-dashboard.html` inside a temporary folder you create. Tell the user the exact path.
@@ -58,6 +144,12 @@ For a rescan, repeat from step 1 and give a new link.
   "ballastPath": "%USERPROFILE%\\Ballast",
   "gpu": { "name": "Intel(R) Iris(R) Xe Graphics", "dedicatedUsedGB": 0, "dedicatedTotalGB": null, "sharedUsedGB": 0.6 },
   "scopeNote": "Scanned: user profile and AppData\\Local. Not scanned: ...",
+  "vitals": {
+    "readAt": "2026-12-14 15:40",
+    "memory": { "totalGB": 7.7, "usedGB": 6.4 },
+    "aiProcesses": [ { "name": "MCP servers", "count": 5, "memoryGB": 0.9 } ],
+    "before": { "readAt": "2026-12-14 15:10", "freeGB": 30.2, "memoryUsedGB": 7.1, "aiMemoryGB": 2.3 }
+  },
   "items": [ { ... } ]
 }
 ```
@@ -72,6 +164,7 @@ For a rescan, repeat from step 1 and give a new link.
 | `scopeNote` | An honest sentence saying which locations the scan covered and which it did not |
 | `gpu` | Optional. Graphics memory you measured ([catalog/gpu-memory.md](catalog/gpu-memory.md)): `name`, `dedicatedUsedGB`, `dedicatedTotalGB` (`null` or `0` when there is no dedicated memory or the size is unknown) and `sharedUsedGB`. Leave the whole block out if you did not measure it. If any number is missing or invalid, the page hides the graphics line instead of guessing. The bar is drawn only when `dedicatedTotalGB` is above 0 |
 | `runs` | Optional, up to 20. What each cleanup did, from your own log and measurements: `label`, `freeBeforeGB`, `freeAfterGB`, `cleared` (items), `clearedGB`, `skipped`, `skippedWhy`, `failed`, `failedWhy`. When present, the page shows a **Results** button and opens on it after a cleanup. If any number is missing or invalid the Results button is hidden. Free space can fall during a run when a program writes files at the same time: report the measured numbers, not a promise |
+| `vitals` | Optional. What you read in [steps/02](steps/02-measure.md) section 1c. `readAt` is when you read it. `memory` holds `totalGB` and `usedGB`; leave it out if you could not read it. `aiProcesses` holds up to 20 groups, each with a `name` (a group label such as "Claude Code sessions", "MCP servers", "Headless browsers", "Dev servers" or "Local model runners": **never a command line, window title or file name**), `count` (a whole number) and `memoryGB`; an empty list means none were running. `before` is only for the dashboard after a cleanup: the free space, memory in use and AI tool memory you measured in the scan before it (`memoryUsedGB` and `aiMemoryGB` may be left out) |
 | `items` | Up to 500 items. Every `id` is a unique whole number, starting at 1 |
 
 ### One item
@@ -159,8 +252,11 @@ Show, in this order:
    |---|---|---|---|---|---|---|
 
 4. **Locked items.** Red items are shown so the user sees what is protected, with no way to select them.
-5. **After a cleanup, the results.** Free space before and after, items and GB cleared, items skipped and failed,
+5. **Vitals**, when you measured them: one short table with free disk space, memory in use of the total and its
+   pressure word, graphics memory, and one row per group of AI tool processes (count and memory). After a cleanup,
+   add a column with the value before it.
+6. **After a cleanup, the results.** Free space before and after, items and GB cleared, items skipped and failed,
    each with the reason from your log. The same measured numbers the page's `runs` block would hold.
-6. **What you need from them.** End with the exact choice: "Reply with the item numbers to clear, or `none`." Never offer "all green" for anything that includes a process.
+7. **What you need from them.** End with the exact choice: "Reply with the item numbers to clear, or `none`." Never offer "all green" for anything that includes a process.
 
 Show names and paths inside code spans, and replace control characters and look-alike or text-direction characters with a visible placeholder, so a crafted file name cannot fake a table row.
