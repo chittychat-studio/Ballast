@@ -8,8 +8,11 @@ local models (their files on disk, and the GPU memory they keep loaded), MCP ser
 scratch projects agents create.
 
 This folder is the whole plugin. It holds Markdown instructions, a catalog of known leftovers, one skill, a
-manifest for each agent that installs it, and an icon. **There is no program, script, MCP server or hook in it, and it fetches nothing from the
-web.** Your agent reads the instructions and uses its own tools, behind its own permission prompts.
+manifest for each agent that installs it, and an icon. **There is no program, script, MCP server or hook in it.** Your agent
+reads the instructions and uses its own tools, behind its own permission prompts. **It reaches the web only if you say
+yes to one optional check:** at the start of a session the agent asks whether it may read the latest Ballast release
+number and description from GitHub (api.github.com). GitHub sees your IP address, as with any web request; nothing
+about your computer is sent. Say no and Ballast makes no web request at all.
 
 ## What it does
 
@@ -32,14 +35,14 @@ Install it from your agent's plugin directory, or from its own marketplace, pinn
 Claude Code:
 
 ```
-/plugin marketplace add chittychat-studio/Ballast#v0.1.9
+/plugin marketplace add chittychat-studio/Ballast#v0.1.10
 /plugin install ballast@ballast
 ```
 
 Codex:
 
 ```
-codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.9
+codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.10
 ```
 
 then open `/plugins` in Codex and install Ballast.
@@ -63,7 +66,8 @@ same results as a table in the chat. The cloned repository also has a static pag
 ## Your data
 
 Ballast collects nothing and has no servers. Your agent reads folder names, paths, sizes and dates on your
-computer, and whatever your agent reads reaches your AI provider under your own account. Details:
+computer, and whatever your agent reads reaches your AI provider under your own account. The only web request Ballast
+ever asks for is the optional new-version check on GitHub described above, and only after you say yes. Details:
 [privacy](https://github.com/chittychat-studio/Ballast/blob/main/PRIVACY.md) ·
 [safety](https://github.com/chittychat-studio/Ballast/blob/main/SAFETY.md) ·
 [security](https://github.com/chittychat-studio/Ballast/blob/main/SECURITY.md).

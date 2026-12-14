@@ -1,6 +1,6 @@
 {
   "name": "ballast-dashboard",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Ballast's clean-up dashboard in a pane beside the chat: vitals dials, disk pie, bars, and tick boxes that send your choices to Claude",
   "types": "./types/index.d.ts",
   "author": {
