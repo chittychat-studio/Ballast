@@ -1,16 +1,25 @@
 # dashboard.md: showing the user what was found
 
 **By default, give the user the dashboard after every scan, and again after every cleanup** (with the numbers
-for what the cleanup did). Use the first form that works:
+for what the cleanup did). Use the first form that works, so the user chooses inside the app they are using and
+never has to copy anything:
 
-1. **An artifact in the chat (default when your app can show one).** Claude desktop, Cowork and claude.ai show
-   artifacts next to the conversation. Build one interactive artifact from the data you measured, following
-   "The dashboard artifact" below. Nothing is saved to the user's disk and there is no file to open.
-2. **The HTML page in a cloned repository.** When your app cannot show artifacts (most terminal agents) and the
-   template `dashboard/ballast-dashboard.html` is present. See "The HTML page" below.
-3. **Markdown dashboard.** A table in chat. Use it when neither of the above works, or the user prefers it.
+1. **A pane beside the chat (Claude Code with the optional `ballast-dashboard` add-on).** If your tools include
+   `show_dashboard` from that add-on, call it with the data block below. The pane draws the Vitals dials, the disk
+   pie and the bar charts, and the user ticks items there and presses **Send my choices**: their choices reach you as
+   a message from the add-on. Do not repeat the dashboard as a table.
+2. **An artifact in the chat (Claude desktop, Cowork, claude.ai).** Build it as in "The dashboard artifact" below.
+   Where the app lets a page send a comment to Claude (the `comments` capability's `sendToClaude`), give it a
+   **Send my choices to Claude** button that sends the message; keep a Copy button for when sending is not offered.
+3. **In the chat, with a choice prompt.** When neither of those is possible but your app gives you a tool to ask the
+   user a multiple-choice question (Claude Code's question tool, for example), show the Markdown dashboard with its
+   text charts, then ask there: one multiple-select question for Clear (Green and Yellow, at most four items per
+   question, the largest first) and one for Check first (Grey). The answer selects; you still ask per item before
+   deleting (step 6).
+4. **The HTML page in a cloned repository**, for agents with none of the above. See "The HTML page" below.
+5. **Markdown dashboard** alone, when nothing else works or the user prefers it.
 
-All three show the same data and follow the same data rules (measured values only, every full path, tiers never
+All of them show the same data and follow the same data rules (measured values only, every full path, tiers never
 promoted).
 
 ## The dashboard artifact
@@ -37,6 +46,9 @@ You write this artifact yourself, so these rules keep it honest and safe:
 
 ### What it shows
 
+- **Charts:** speedometer dials for disk used, memory in use and graphics memory (green under 75%, amber to 90%,
+  red above), a pie of where the disk goes (free, can clear, held back, protected, everything else), and bar charts
+  of space by tool and of the AI tools running now.
 - **Header, always visible:** "Ballast", the scan date, and a free-space bar against the user's target, with one
   sentence such as "Free 41.0 GB of 256 GB. 19.0 GB short of your 60 GB target." With no target, show free space
   against the drive total and say "No target set."
@@ -70,7 +82,7 @@ Built from the user's ticks, item numbers and paths exactly as in your data:
 ```
 Ballast choices from the scan of <scanDate>.
 
-CLEAR (re-check each item, then ask me to confirm it before deleting):
+CLEAR (re-check each item now, ask me to confirm each one here in the chat, then delete it yourself):
 #<id> <name>, <tier>, <sizeGB> GB
     <full path> (<sizeGB> GB)
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ballast",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Instructions your AI agent follows to find and clear disk and memory leftovers from AI tools. Read-only scan first; asks before every deletion.",
   "author": {
     "name": "chittychat-studio",

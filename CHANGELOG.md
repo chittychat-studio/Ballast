@@ -8,6 +8,32 @@ All notable changes to Ballast are listed here, newest first. The format follows
 
 Nothing yet.
 
+## [0.1.6] - 2026-12-14
+
+### Added
+
+- **Choose inside the app you are using, no copying.** The dashboard order is now: a pane beside the chat (Claude
+  Code), an artifact with a **Send my choices to Claude** button (Claude desktop, Cowork, claude.ai, where the app
+  lets a page send a comment to Claude), or the chat itself with a multiple-choice prompt. Your ticks reach the agent
+  as a message; it still re-checks each item and asks you before deleting it.
+- **The Ballast dashboard pane**, an optional add-on for Claude Code ([addons/ballast-dashboard](addons/ballast-dashboard)):
+  speedometer dials for disk, memory and graphics memory, a pie of where your disk goes, bar charts of space by tool
+  and of the AI tools running, and tick boxes. Install it from this repository's marketplace with
+  `/plugin install ballast-dashboard@ballast`. It is code, so it is not part of the text-only `ballast` plugin.
+- **New version notice (opt-in).** At the start of a session the agent asks whether it may check GitHub for a newer
+  release. With a yes it reads only the latest release number and description, and if there is a newer one says
+  "Ballast <version> is available", with a short summary of what is new and the one step to update. It never
+  downloads, runs or follows anything from that description.
+- Each GitHub release now carries its changelog section as its description.
+
+### Changed
+
+- **Once you approve an item, the agent deletes it itself** under its own permission prompt, instead of handing you
+  a command to run. It gives you a command only for what needs administrator rights, what you chose not to allow,
+  or when it has no shell ([permissions.md](plugin/permissions.md), "Once approved, you do it").
+- The artifact spec adds the charts: dials, the disk pie and the bar charts.
+- The install instructions and both plugin manifests point at `v0.1.6`.
+
 ## [0.1.5] - 2026-12-14
 
 ### Added

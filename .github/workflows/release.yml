@@ -42,7 +42,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
+          VERSION="${TAG#v}"
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^## \[/ {exit} on {print}' CHANGELOG.md > notes.md
+          printf '\nCheck this download before you use it: SECURITY.md, section "Verifying a release". Pin this version, and read cleanup.md and permissions.md first.\n' >> notes.md
           gh release create "${TAG}" "dist/ballast-${TAG}.zip" "dist/ballast-plugin-${TAG}.zip" dist/SHA256SUMS \
             --title "Ballast ${TAG}" \
             --verify-tag \
-            --notes "Check this download before you use it: SECURITY.md, section 'Verifying a release'. Pin this version, and read cleanup.md and permissions.md first."
+            --notes-file notes.md
