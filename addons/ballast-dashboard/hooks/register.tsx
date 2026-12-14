@@ -175,13 +175,13 @@ export const register: Register = on => {
     const status = await read($, sent)
     const refresh = async () => {
       await update($, sent, () => 'Asked Claude for a fresh scan. This pane updates when it is done.')
-      await $.prompt.submit({ text: 'Ballast: scan again, read-only, and update the dashboard pane with fresh numbers (show_dashboard). Do not delete anything.', consent: 'Pressed "Refresh" in the Ballast pane' })
+      void $.prompt.submit({ text: 'Ballast: scan again, read-only, and update the dashboard pane with fresh numbers (show_dashboard). Do not delete anything.', consent: 'Pressed "Refresh" in the Ballast pane' })
     }
     const send = async () => {
       const now = await read($, choice), dd = await read($, data)
       if (!dd || !Object.keys(now).length) return
       await update($, sent, () => 'Sent to Claude. Claude re-checks each item and asks you in the chat; this pane updates when it is done.')
-      await $.prompt.submit({ text: message(dd, now), consent: 'Pressed "Send my choices" in the Ballast pane' })
+      void $.prompt.submit({ text: message(dd, now), consent: 'Pressed "Send my choices" in the Ballast pane' })
     }
 
     return (

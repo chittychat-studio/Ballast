@@ -62,14 +62,14 @@ Pick one way in. Either way, **pin a release**: do not let an agent fetch and fo
 **A. Claude Code plugin** (one install, pinned to a release tag)
 
 ```
-/plugin marketplace add chittychat-studio/Ballast#v0.1.6
+/plugin marketplace add chittychat-studio/Ballast#v0.1.7
 /plugin install ballast@ballast
 ```
 
 Then run `/ballast:ballast`. Leave plugin auto-update off and update on purpose. A plugin install does not run the
 checksum check below, so if you want that, use B.
 
-The same folder is a **Codex plugin**: `codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.6`, then
+The same folder is a **Codex plugin**: `codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.7`, then
 open `/plugins` in Codex and install Ballast ([notes](providers/codex.md)).
 
 The plugin is the [`plugin`](plugin) folder: the instructions and the catalog, and nothing else. It does **not**
@@ -80,7 +80,7 @@ spec in [dashboard.md](plugin/dashboard.md); other agents show a table in the ch
 **B. Clone** (works with any agent)
 
 ```
-git clone --branch v0.1.6 https://github.com/chittychat-studio/Ballast.git
+git clone --branch v0.1.7 https://github.com/chittychat-studio/Ballast.git
 ```
 
 Each release has a checksum file and a build attestation, so you can check what you downloaded

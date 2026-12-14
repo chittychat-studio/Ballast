@@ -8,6 +8,18 @@ All notable changes to Ballast are listed here, newest first. The format follows
 
 Nothing yet.
 
+## [0.1.7] - 2026-12-14
+
+### Fixed
+
+- **Dashboard pane buttons.** Send my choices and Refresh could time out after 10 seconds while Claude was busy,
+  because the press waited for the new turn to start. The press now hands the request to Claude and returns at
+  once; the request still starts as soon as Claude is free.
+
+### Changed
+
+- The install instructions and the manifests point at `v0.1.7`.
+
 ## [0.1.6] - 2026-12-14
 
 ### Added
