@@ -7,6 +7,7 @@ const PANE = 'ballast'
 const TOOL = 'show_dashboard'
 const data = atom({ plugin: 'ballast-dashboard', key: 'data' } as const, null, { shape: 'dash-1' })
 const choice = atom({ plugin: 'ballast-dashboard', key: 'choice' } as const, {}, { shape: 'choice-1' })
+const sent = atom({ plugin: 'ballast-dashboard', key: 'sent' } as const, '')
 
 const C = { ink: '#1f2328', muted: '#57606a', line: '#d5d9de', track: '#e4e7eb', bg: '#ffffff', blue: '#2a78cc', green: '#3f8f61', yellow: '#c9952a', grey: '#7d8a99', red: '#c2574a', other: '#c3c9d1' }
 const TIERS: Tier[] = ['Green', 'Yellow', 'Grey', 'Red']
@@ -128,6 +129,7 @@ export const register: Register = on => {
     if (!d) return { deny: 'The data block is missing or invalid (schema 1: freeGB, totalGB, items with id, tier, sizeGB and paths). Nothing was shown.' }
     await update($, data, () => d)
     await update($, choice, () => ({}))
+    await update($, sent, () => '')
     const opened = await $.ui.open({ id: PANE, title: 'Ballast' })
     return {
       result: opened.isPlaced
@@ -170,15 +172,22 @@ export const register: Register = on => {
         </Box>
       )
     }
+    const status = await read($, sent)
+    const refresh = async () => {
+      await update($, sent, () => 'Asked Claude for a fresh scan. This pane updates when it is done.')
+      await $.prompt.submit({ text: 'Ballast: scan again, read-only, and update the dashboard pane with fresh numbers (show_dashboard). Do not delete anything.', consent: 'Pressed "Refresh" in the Ballast pane' })
+    }
     const send = async () => {
       const now = await read($, choice), dd = await read($, data)
       if (!dd || !Object.keys(now).length) return
+      await update($, sent, () => 'Sent to Claude. Claude re-checks each item and asks you in the chat; this pane updates when it is done.')
       await $.prompt.submit({ text: message(dd, now), consent: 'Pressed "Send my choices" in the Ballast pane' })
     }
 
     return (
       <Box flexDirection="column" gap={1}>
-        <Text bold>Ballast  <Text dimColor>scan of {d.readAt}</Text></Text>
+        <Box gap={1}><Text bold>Ballast  <Text dimColor>scan of {d.readAt}</Text></Text><Button key="refresh-top" label="Refresh" onPress={refresh} /></Box>
+        {status ? <Text color="green">{status}</Text> : null}
         <Text>Free {f1(d.freeGB)} GB of {d.totalGB} GB{sel.length ? `, ${f1(proj)} GB after your ticks` : ''}. {target}</Text>
         <Svg source={svg(440, 190, dials)} alt={`Vitals: disk ${Math.round((used / d.totalGB) * 100)}% used${d.memory ? `, memory ${Math.round((d.memory.usedGB / d.memory.totalGB) * 100)}% in use` : ''}`} />
         <Svg source={disk} alt="Where your disk goes" />
@@ -193,6 +202,7 @@ export const register: Register = on => {
         <Box gap={1}>
           <Button key="send" variant="primary" label={sel.length || chk.length ? `Send my choices: ${sel.length} to clear (${f2(sum(sel))} GB)${chk.length ? `, ${chk.length} to check` : ''}` : 'Tick items above, then send them to Claude'} onPress={send} />
           <Button key="reset" label="Untick all" onPress={() => update($, choice, () => ({}))} />
+          <Button key="refresh" label="Refresh (scan again)" onPress={refresh} />
         </Box>
         <Text dimColor>Nothing is deleted from this pane. Claude re-checks each item and asks you before deleting it.</Text>
       </Box>

@@ -16,6 +16,6 @@ export type Choice = Record<string, 'clear' | 'check'>
 
 declare module 'claude-code' {
   interface PluginState {
-    'ballast-dashboard': { data: Shaped<Dash | null>; choice: Shaped<Choice> }
+    'ballast-dashboard': { data: Shaped<Dash | null>; choice: Shaped<Choice>; sent: string }
   }
 }
