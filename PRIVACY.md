@@ -3,7 +3,8 @@
 > **Not legal advice.**
 
 **Ballast collects nothing.** It has no account, no analytics, no telemetry, no crash reporting and no servers.
-Its files are text and one static HTML page that makes no network requests, so nothing in it can send data anywhere.
+Its files are text and one static HTML page that makes no network requests. The only web request Ballast's
+instructions ever ask for is the optional new-version check below, and only after you say yes.
 
 ## What can leave your computer, and only then
 
@@ -11,6 +12,8 @@ Its files are text and one static HTML page that makes no network requests, so n
 |---|---|---|
 | You clone or browse this repo | GitHub | What any visit sends, such as your IP address. This is between you and GitHub |
 | You use an AI agent to run Ballast | Your AI provider, under *your* account and *its* terms | **Everything the agent reads or prints in the conversation**: folder and file names, paths, sizes, dates, process names, and anything you type. Ballast tells the agent to read names, sizes, dates and extensions only, never file contents, and not to print whole command lines. But the agent is the model, so anything it shows you has already reached your provider |
+| You say yes to the new-version check at the start of a session | GitHub (api.github.com) | A request for the latest Ballast release's number and description. It carries what any web request carries, such as your IP address. Nothing about your computer, files or scan is sent. If you say no, no request is made |
+| You press "Send my choices to Claude" in a dashboard artifact | Your AI provider, as a comment on that artifact in your own Claude account | The message the page shows you: the items you ticked and their paths. Nothing else |
 | Your agent runs a command you approved | Wherever that command goes | Ballast's examples are local and read-only. Anything else is your agent's own action, shown to you first |
 
 Ballast cannot control what your AI provider does with what your agent sends. Check their privacy terms.

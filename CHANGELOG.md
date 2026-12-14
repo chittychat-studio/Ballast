@@ -8,6 +8,17 @@ All notable changes to Ballast are listed here, newest first. The format follows
 
 Nothing yet.
 
+## [0.1.10] - 2026-12-14
+
+### Fixed
+
+- **The privacy and safety claims now match what Ballast does.** The plugin README, the OpenAI listing text and
+  PRIVACY.md still said Ballast "fetches nothing from the web", written before 0.1.6 added the opt-in check for a
+  newer release. Claude's plugin directory refused 0.1.9 for that contradiction. They now say that the only web
+  request is that check, made only after the user says yes, to GitHub, sending nothing about the computer, and
+  PRIVACY.md lists it, and the dashboard artifact's Send to Claude button, among what can leave the computer.
+- The install instructions and the manifests point at `v0.1.10`.
+
 ## [0.1.9] - 2026-12-14
 
 ### Fixed

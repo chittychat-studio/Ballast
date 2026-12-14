@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ballast",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Instructions your AI agent follows to find and clear disk and memory leftovers from AI tools. Read-only scan first; asks before every deletion.",
   "author": {
     "name": "chittychat-studio",
@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "Ballast",
         "shortDescription": "Clean up AI tool leftovers",
-        "longDescription": "Ballast is a set of plain-text instructions your agent follows to find and clear the disk and memory leftovers that AI tools leave behind: caches, old sessions, local model files, the GPU memory they hold, MCP servers, headless browsers and agent-made scratch projects. It scans read-only, sorts what it finds into tiers after eight checks per item, and shows the results as a table. You choose what to clear, and it asks again for each item, with the full path, before anything is deleted. It never deletes personal files, backups, credentials or browser profiles. It contains no program, script or MCP server and fetches nothing from the web.",
+        "longDescription": "Ballast is a set of plain-text instructions your agent follows to find and clear the disk and memory leftovers that AI tools leave behind: caches, old sessions, local model files, the GPU memory they hold, MCP servers, headless browsers and agent-made scratch projects. It scans read-only, sorts what it finds into tiers after eight checks per item, and shows the results as a dashboard in the chat. You choose what to clear, and it asks again for each item, with the full path, before anything is deleted. It never deletes personal files, backups, credentials or browser profiles. It contains no program, script or MCP server. It reaches the web only if you say yes to an optional check for a newer Ballast release on GitHub, which sends nothing about your computer.",
         "developerName": "chittychat-studio",
         "category": "Developer Tools",
         "capabilities": ["Read", "Write"],
