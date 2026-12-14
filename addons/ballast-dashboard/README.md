@@ -16,7 +16,7 @@ This add-on is code (a Claude Code hooks module), so it is **not** part of the t
 Claude's plugin directory lists. Install it next to Ballast from this repository's marketplace:
 
 ```
-/plugin marketplace add chittychat-studio/Ballast#v0.1.8
+/plugin marketplace add chittychat-studio/Ballast#v0.1.9
 /plugin install ballast-dashboard@ballast
 ```
 
