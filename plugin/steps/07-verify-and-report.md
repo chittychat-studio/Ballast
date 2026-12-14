@@ -18,12 +18,12 @@ recommended and the permission you need from the user.
 
 ## 3b. Show the dashboard again, with the numbers (by default)
 
-After any deletion, give the user a **new dashboard link** by default. Re-measure what you touched, rebuild the page
-([dashboard.md](../dashboard.md)), and add a `runs` block with your measured numbers: free space before and after,
-items and GB cleared, items skipped (with the reasons from your log), and items that failed (with the reason). The page
-then opens on a **Results** view with those numbers. Quote only what you measured; a run's free space can fall if a
-program wrote files at the same time, and the page says so. With no template (a plugin install), show the Markdown
-dashboard again with the same numbers and say that yourself.
+After any deletion, give the user a **new dashboard** by default, in the same form as before (artifact, page link
+or table: [dashboard.md](../dashboard.md)). Re-measure what you touched and the Vitals ([steps/02](02-measure.md)
+section 1c), and put the scan's readings in `vitals.before` so each Vitals tile shows the change. Add a `runs` block
+with your measured numbers: free space before and after, items and GB cleared, items skipped (with the reasons from
+your log), and items that failed (with the reason). The dashboard then shows a **Results** view with those numbers.
+Quote only what you measured; a run's free space can fall if a program wrote files at the same time, so say so.
 
 ## 4. Offer to empty the Recycle Bin (only now)
 

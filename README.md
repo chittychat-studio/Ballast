@@ -23,9 +23,10 @@ read-only checks through its own tools, and **asks you before every deletion**.
    it ([catalog/gpu-memory.md](plugin/catalog/gpu-memory.md)). Nothing is changed.
 2. **Runs eight checks before judging** (last used, in use now, is it a program, anything depends on it, unsaved
    work, cloud or shared, protected name, how to get it back). A folder is never classified from its name or date.
-3. **Sorts everything into tiers** (below) and gives you a link to a dashboard by default, again after any cleanup,
-   with the numbers: space freed, items cleared, skipped and failed. (A plugin install shows the same as a table in
-   the chat: see Quick start.)
+3. **Sorts everything into tiers** (below) and shows you a dashboard by default, again after any cleanup, with the
+   numbers: space freed, items cleared, skipped and failed, and Vitals (free disk space, memory, graphics memory and
+   the AI tools still running) before and after. In Claude desktop, Cowork and claude.ai the dashboard is an
+   artifact in the chat; other agents give a link to the page in a clone, or a table in the chat.
 4. **You choose** Keep, Clear or Check first per item, then paste a message with your choices to your agent.
 5. **Asks again, per item,** with the full path, before anything is deleted. Your choice selects; your approval
    authorises.
@@ -61,24 +62,25 @@ Pick one way in. Either way, **pin a release**: do not let an agent fetch and fo
 **A. Claude Code plugin** (one install, pinned to a release tag)
 
 ```
-/plugin marketplace add chittychat-studio/Ballast#v0.1.4
+/plugin marketplace add chittychat-studio/Ballast#v0.1.5
 /plugin install ballast@ballast
 ```
 
 Then run `/ballast:ballast`. Leave plugin auto-update off and update on purpose. A plugin install does not run the
 checksum check below, so if you want that, use B.
 
-The same folder is a **Codex plugin**: `codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.4`, then
+The same folder is a **Codex plugin**: `codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.5`, then
 open `/plugins` in Codex and install Ballast ([notes](providers/codex.md)).
 
 The plugin is the [`plugin`](plugin) folder: the instructions and the catalog, and nothing else. It does **not**
-include the dashboard page, because Claude's plugin directory accepts only text and pictures from publishers it has
-not verified. A plugin install shows the same results as a table in the chat. For the page, use B.
+include a web page, because Claude's plugin directory accepts only text and pictures from publishers it has not
+verified. In Claude desktop, Cowork and claude.ai your agent builds the dashboard as an artifact in the chat from the
+spec in [dashboard.md](plugin/dashboard.md); other agents show a table in the chat. For the static page, use B.
 
 **B. Clone** (works with any agent)
 
 ```
-git clone --branch v0.1.4 https://github.com/chittychat-studio/Ballast.git
+git clone --branch v0.1.5 https://github.com/chittychat-studio/Ballast.git
 ```
 
 Each release has a checksum file and a build attestation, so you can check what you downloaded
@@ -95,7 +97,7 @@ Then, either way:
 With the plugin installed, or with your agent open in the cloned folder, any of these starts Ballast. Each one
 begins with the version check and the two consent questions, and the scan is read-only.
 
-- **"I'm low on disk space. Find what my AI tools have left behind."** A full scan, then the dashboard link with
+- **"I'm low on disk space. Find what my AI tools have left behind."** A full scan, then the dashboard with
   everything sorted into tiers.
 - **"My laptop is struggling. What is holding memory and GPU memory right now?"** Looks at leftover processes
   (MCP servers, headless browsers, model runners) and the graphics memory they hold.
@@ -115,9 +117,15 @@ instructions if you tell it to read `AGENTS.md`.
 
 <sub>A picture of the dashboard with example data. Your own scan fills it with your folders.</sub>
 
-After a scan your agent fills the data block of [`dashboard/ballast-dashboard.html`](dashboard/ballast-dashboard.html)
-and gives you a link to a local copy. Open the template directly to see it with example data. The page comes with
-a clone (Quick start B); a plugin install has no page and shows the same information as a table in the chat.
+**In Claude desktop, Cowork and claude.ai** your agent shows the dashboard as an artifact next to the chat, built
+from what it measured: an Overview of what can be cleared, a **Vitals** view (free disk space, memory in use, graphics
+memory and the AI tools still running, with the change after a cleanup), the Can clear, Held back and Protected
+lists, and Results after a cleanup. You tick what you want cleared and copy one message back to your agent. The
+artifact cannot delete anything and loads nothing from the internet.
+
+**Other agents** in a clone fill the data block of [`dashboard/ballast-dashboard.html`](dashboard/ballast-dashboard.html)
+and give you a link to a local copy (the picture above); open the template directly to see it with example data.
+Without a clone they show the same information as tables in the chat. The page:
 
 - **Header:** your free-space bar and target, on every tab.
 - **Overview (opens here):** the last cleanup, what can be cleared (with tick boxes), and your folders by tool, each with

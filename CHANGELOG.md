@@ -8,6 +8,31 @@ All notable changes to Ballast are listed here, newest first. The format follows
 
 Nothing yet.
 
+## [0.1.5] - 2026-12-14
+
+### Added
+
+- **The dashboard as an artifact in the chat.** In Claude desktop, Cowork and claude.ai the agent now shows the
+  dashboard as an interactive artifact next to the conversation, built from the data it measured, so a plugin
+  install gets the full dashboard without any web page in the plugin. [dashboard.md](plugin/dashboard.md) says what
+  it shows and the rules it must keep: data first, from this session's measurements only; no network requests;
+  names and paths shown as plain text; no delete, stop or run buttons; Clear only for Green and Yellow; the only
+  output is a message the user copies back, which the agent still checks against its own list.
+- **Vitals**, only what Ballast measures and can change: free disk space, memory in use (with a pressure word), graphics
+  memory, and the AI tools still running, grouped (Claude Code sessions, MCP servers, headless browsers, dev servers,
+  local model runners) with their count and memory. After a cleanup each figure shows its value before and the
+  change. New optional `vitals` block in the data; how to read it, read-only, in
+  [steps/02-measure.md](plugin/steps/02-measure.md) section 1c. Group labels only: never a command line, window title
+  or file name.
+
+### Changed
+
+- The dashboard order is now: artifact when the app can show one, the static page in a clone, then the table in
+  chat. The Markdown dashboard gains a short Vitals table. The static page is unchanged and still shows only the
+  graphics line from the Vitals; the agent gives the rest as a table next to the link.
+- The plugin is still text only, as Claude's plugin directory requires.
+- The install instructions and both plugin manifests point at `v0.1.5`.
+
 ## [0.1.4] - 2026-11-10
 
 ### Added

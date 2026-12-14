@@ -12,7 +12,7 @@ The repo's `plugin` folder is also a Codex plugin, and the repo is its own marke
 instructions cannot change under you:
 
 ```
-codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.4
+codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.5
 ```
 
 Then start Codex, open `/plugins`, install Ballast, and ask it to clean up after your AI tools.
