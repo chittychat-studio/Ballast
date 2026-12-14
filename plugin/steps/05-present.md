@@ -1,9 +1,8 @@
 # Step 5: present and let the user choose
 
 1. **By default, after every scan, give the user the dashboard.** Build it as described in
-   [dashboard.md](../dashboard.md): an artifact in the chat when your app can show one; otherwise, in a cloned
-   repository, fill the data block of the HTML template and print the full link (ask before opening it in the
-   browser, unless the user has just asked you to show it); otherwise the Markdown table.
+   [dashboard.md](../dashboard.md), in the first form that works: the pane beside the chat, an artifact, the chat
+   with a choice prompt, the HTML page in a clone (ask before opening it in the browser), or the Markdown table.
 2. Show Red items as locked so the user sees what is protected. Show Grey items with what is missing.
 3. **Select nothing for the user.** Every item starts as Keep. Do not offer "all green". State what the user can
    choose and let them choose.

@@ -11,6 +11,12 @@
       "source": "./plugin",
       "description": "The Ballast instructions and catalog, with a skill that starts a read-only scan and asks before every deletion.",
       "license": "Apache-2.0"
+    },
+    {
+      "name": "ballast-dashboard",
+      "source": "./addons/ballast-dashboard",
+      "description": "Optional, Claude Code only: the Ballast dashboard in a pane beside the chat, with vitals dials, a disk pie and bar charts. Tick items and press Send my choices; nothing is deleted from the pane.",
+      "license": "Apache-2.0"
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "name": "ballast-dashboard",
+  "version": "0.1.6",
+  "description": "Ballast's clean-up dashboard in a pane beside the chat: vitals dials, disk pie, bars, and tick boxes that send your choices to Claude",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "chittychat-studio",
+    "email": "hello@cardzo.co.in",
+    "url": "https://github.com/chittychat-studio"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/chittychat-studio/Ballast"
+}

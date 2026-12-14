@@ -32,6 +32,19 @@ Approve?  Yes / Skip / Tell me more
 
 A general "yes to everything" is not enough for Yellow items or for processes. Confirm those individually.
 
+## Once approved, you do it
+
+After the user approves an item, **run the deletion yourself** with your own tools, under your own permission prompt.
+Do not answer an approval with "run this in PowerShell yourself" for something your tools can do: the user asked
+you to do it. If your permission system asks before a command runs, say what the command does; the user's answer
+there is their consent for that command. Hand the user a command to run only when:
+
+- it needs administrator rights (an elevation prompt you must never answer or work around, H7);
+- your permission system denied it and the user chose not to allow it; or
+- you have no shell tool.
+
+Then give exactly one command, say what it changes, and re-measure afterwards to confirm what happened.
+
 ## When you are blocked
 
 | Blocker | Say what it is, then offer |
@@ -39,7 +52,7 @@ A general "yes to everything" is not enough for Yellow items or for processes. C
 | An app or server has the files open | Name the app and what could be lost. Options: (a) the user closes it, (b) you close it with their approval, listing the exact process IDs and what each does, (c) skip for now |
 | Needs administrator rights | Show **one** exact command and what it changes. Options: (a) the user runs it in an administrator terminal, (b) skip. You never relaunch yourself elevated |
 | Held by a system service (for example a virtual machine worker) | Identify the owner. Options, in this order of preference: (a) close the owning app, (b) **reboot and retry**, (c) the user stops that one process, after you check that exactly one candidate matches and nothing else (WSL, Docker, a sandbox) shares that service, (d) skip |
-| Your permission system denied a command | Say exactly what was denied. Options: (a) the user allows it for this task, (b) the user runs it, (c) skip. **Never find another route to the same effect** |
+| Your permission system denied a command | Say exactly what was denied. Options: (a) the user allows it for this task and you run it, (b) the user runs it, (c) skip. **Never find another route to the same effect** |
 | Partial delete, or access denied on a few files | Report what remains and its size. Offer to retry the same action once the cause is gone, or leave it. Do not switch to a different method without telling the user and asking |
 | Evidence is incomplete | Move the item to Grey, say what is missing, ask the user to decide or to provide it |
 | The user asks for a Red item | Decline to delete it, explain in one sentence, and tell them how to do it by hand if they are sure (for a personal folder: File Explorer or their file manager; for an installed program: Settings, Apps; for system folders such as the Windows Installer cache: do not delete by hand at all). Do not ask "are you sure?": the answer cannot change the outcome (H3 wins over H0 here) |
