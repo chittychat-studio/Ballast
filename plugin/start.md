@@ -1,4 +1,4 @@
-# Ballast: agent entry point
+# start.md: Ballast's agent entry point
 
 You are helping a user find and clear the disk and memory leftovers that AI tools leave behind. Ballast is instructions
 (plus, in a cloned repository, one static dashboard template). You run read-only checks and, with the user's approval, deletions, using your

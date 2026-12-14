@@ -4,7 +4,7 @@ Goal: know the machine, the user's target, and what must not be touched, before 
 
 ## 1. Consent and backup
 
-Confirm that **both** questions in [AGENTS.md](../AGENTS.md) were asked and answered separately. If the user has no
+Confirm that **both** questions in [start.md](../start.md) were asked and answered separately. If the user has no
 backup or restore point, say so plainly, suggest making one, and let them choose to continue or stop. Remember that
 a backup question answered "yes" does not prove the backup exists. Say what you could not check.
 

@@ -8,6 +8,18 @@ All notable changes to Ballast are listed here, newest first. The format follows
 
 Nothing yet.
 
+## [0.1.8] - 2026-12-14
+
+### Changed
+
+- **The plugin's entry file is now `plugin/start.md`** (it was `plugin/AGENTS.md`). Claude's plugin directory now
+  refuses plugins that ship an `AGENTS.md` or `CLAUDE.md` from publishers that are not Verified organizations, which
+  blocked 0.1.5 to 0.1.7 there. The rules inside are unchanged. The `AGENTS.md` at the root of a clone still
+  points agents to the right file.
+- The plugin icon moved to `plugin/.claude-plugin/icon.png`, where the directory looks for it.
+- The install instructions and the manifests point at `v0.1.8`. This one directory update carries everything
+  from 0.1.5, 0.1.6 and 0.1.7.
+
 ## [0.1.7] - 2026-12-14
 
 ### Fixed

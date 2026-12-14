@@ -33,7 +33,7 @@ Thanks for helping. Ballast only works if its rules are accurate and cautious.
 
 ## Changing core instructions
 
-Changes to `AGENTS.md`, `cleanup.md`, `permissions.md`, `steps/` or the safety files need a maintainer
+Changes to `AGENTS.md`, `plugin/start.md`, `cleanup.md`, `permissions.md`, `steps/` or the safety files need a maintainer
 review and an explanation of how the change affects what an agent may delete. These files are in `plugin/`.
 
 **`plugin/` holds only Markdown, plain text, JSON and PNG files.** It is what Claude's plugin directory publishes,

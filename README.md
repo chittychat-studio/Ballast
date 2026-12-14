@@ -62,14 +62,14 @@ Pick one way in. Either way, **pin a release**: do not let an agent fetch and fo
 **A. Claude Code plugin** (one install, pinned to a release tag)
 
 ```
-/plugin marketplace add chittychat-studio/Ballast#v0.1.7
+/plugin marketplace add chittychat-studio/Ballast#v0.1.8
 /plugin install ballast@ballast
 ```
 
 Then run `/ballast:ballast`. Leave plugin auto-update off and update on purpose. A plugin install does not run the
 checksum check below, so if you want that, use B.
 
-The same folder is a **Codex plugin**: `codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.7`, then
+The same folder is a **Codex plugin**: `codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.8`, then
 open `/plugins` in Codex and install Ballast ([notes](providers/codex.md)).
 
 The plugin is the [`plugin`](plugin) folder: the instructions and the catalog, and nothing else. It does **not**
@@ -80,7 +80,7 @@ spec in [dashboard.md](plugin/dashboard.md); other agents show a table in the ch
 **B. Clone** (works with any agent)
 
 ```
-git clone --branch v0.1.7 https://github.com/chittychat-studio/Ballast.git
+git clone --branch v0.1.8 https://github.com/chittychat-studio/Ballast.git
 ```
 
 Each release has a checksum file and a build attestation, so you can check what you downloaded
@@ -141,7 +141,7 @@ See [dashboard.md](plugin/dashboard.md).
 | Path | Purpose |
 |---|---|
 | [plugin/](plugin) | Everything an agent follows, and the whole of the Claude Code plugin: the next six rows, the `ballast` skill, the plugin manifest, the icon, and copies of the licence and notice |
-| [AGENTS.md](AGENTS.md) · `CLAUDE.md` · `GEMINI.md` | Short pointers that send an agent started in a clone to [plugin/AGENTS.md](plugin/AGENTS.md), the agent entry point |
+| [AGENTS.md](AGENTS.md) · `CLAUDE.md` · `GEMINI.md` | Short pointers that send an agent started in a clone to [plugin/start.md](plugin/start.md), the agent entry point |
 | [cleanup.md](plugin/cleanup.md) | The master prompt: rules and flow |
 | [permissions.md](plugin/permissions.md) | Ask-first protocol and the blocked-item playbook |
 | [weekly.md](plugin/weekly.md) | Recurring routine with growth tracking |

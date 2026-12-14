@@ -32,14 +32,14 @@ Install it from your agent's plugin directory, or from its own marketplace, pinn
 Claude Code:
 
 ```
-/plugin marketplace add chittychat-studio/Ballast#v0.1.7
+/plugin marketplace add chittychat-studio/Ballast#v0.1.8
 /plugin install ballast@ballast
 ```
 
 Codex:
 
 ```
-codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.7
+codex plugin marketplace add chittychat-studio/Ballast --ref v0.1.8
 ```
 
 then open `/plugins` in Codex and install Ballast.

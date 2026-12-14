@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ballast",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Instructions your AI agent follows to find and clear disk and memory leftovers from AI tools. Read-only scan first; asks before every deletion.",
   "author": {
     "name": "chittychat-studio",
@@ -30,8 +30,8 @@
           "Run the weekly Ballast check and show me what has grown since last time."
         ],
         "brandColor": "#2a78cc",
-        "composerIcon": "./ballast-icon.png",
-        "logo": "./ballast-icon.png"
+        "composerIcon": "./.claude-plugin/icon.png",
+        "logo": "./.claude-plugin/icon.png"
       }
     }
   }

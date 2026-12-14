@@ -16,7 +16,7 @@ catalog rows are `active` or `review`.
 
 ## 2. Light preflight
 
-- Do the integrity check in [AGENTS.md](AGENTS.md): show the version (`git rev-parse HEAD`) and whether the
+- Do the integrity check in [start.md](start.md): show the version (`git rev-parse HEAD`) and whether the
   working tree is clean. Stop if it is not.
 - Show the two consent questions if this is a new session.
 - Free space now, and the user's target.
