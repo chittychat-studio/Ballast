@@ -8,6 +8,17 @@ All notable changes to Ballast are listed here, newest first. The format follows
 
 Nothing yet.
 
+## [0.1.11] - 2026-12-14
+
+### Changed
+
+- **The plugin folder has no images any more.** Claude's plugin directory cannot check images automatically, and
+  for publishers that are not Verified organizations it refuses any text change in a plugin that bundles one: that
+  refused 0.1.10. The icon `plugin/ballast-icon.png` and every reference to it (both manifests and the README) are
+  removed, so the plugin is text and JSON only and text updates can pass. The logo in `dashboard/` is unchanged.
+  This is the directory update that carries 0.1.5 to 0.1.10.
+- The install instructions and the manifests point at `v0.1.11`.
+
 ## [0.1.10] - 2026-12-14
 
 ### Fixed
