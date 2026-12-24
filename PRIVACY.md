@@ -2,6 +2,8 @@
 
 > **Not legal advice.**
 
+Ballast is published by Cardzo Entertainment (chittychat-studio on GitHub). Questions: hello@cardzo.co.in.
+
 **Ballast collects nothing.** It has no account, no analytics, no telemetry, no crash reporting and no servers.
 Its files are text and one static HTML page that makes no network requests. The only web request Ballast's
 instructions ever ask for is the optional new-version check below, and only after you say yes.
